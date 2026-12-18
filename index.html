@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ardent — Valentine's gifts for the one you love</title>
+  <meta name="description" content="Keepsakes, jewelry and gifts for two, picked for Valentine's Day. Free US shipping over $50.">
+  <meta property="og:title" content="Ardent — Valentine's gifts">
+  <meta property="og:description" content="Keepsakes, jewelry and gifts for two. Free US shipping over $50.">
+  <meta name="theme-color" content="#2A0614">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23E0123F' d='M16 29S3 20.5 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 20.5 16 29 16 29z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to gifts</a>
+
+  <p class="deadline" id="deadline">Free US shipping on orders over $50</p>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Ardent home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29S3 20.5 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 20.5 16 29 16 29z"/></svg>
+      Ardent
+    </a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <button class="bag-btn" id="bagBtn" aria-controls="bag" aria-expanded="false">
+      Bag <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="heart" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1>Say it so<br>they keep it.</h1>
+        <p>Gifts that outlast the flowers: preserved roses, jewelry that hides a message, and little things made for two.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">Shop Valentine's gifts</a>
+          <a class="btn btn-quiet" href="#shipping">See delivery dates</a>
+        </div>
+      </div>
+      <p class="hero-hint" aria-hidden="true">Move your cursor through the heart</p>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shopTitle">
+      <div class="shop-head">
+        <h2 id="shopTitle">Find their gift</h2>
+        <div class="filters" role="group" aria-label="Filter gifts">
+          <button class="chip" aria-pressed="true" data-filter="all">Everything</button>
+          <button class="chip" aria-pressed="false" data-filter="her">For her</button>
+          <button class="chip" aria-pressed="false" data-filter="him">For him</button>
+          <button class="chip" aria-pressed="false" data-filter="two">For the two of you</button>
+        </div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+    </section>
+
+    <section class="shipping" id="shipping" aria-labelledby="shipTitle">
+      <h2 id="shipTitle">From our order desk to their door</h2>
+      <ol class="steps">
+        <li><h3>You order</h3><p>Pay securely with card, Apple Pay or Google Pay through Stripe. Add a gift note at checkout.</p></li>
+        <li><h3>We pack it</h3><p>Your gift is prepared and packed within 1–3 business days. Personalized items take 2–4.</p></li>
+        <li><h3>It arrives</h3><p>US delivery takes 7–12 business days, with tracking emailed to you as soon as it ships.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq" id="questions" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Questions before you buy</h2>
+      <details>
+        <summary>Will it arrive before February 14?</summary>
+        <p>If you order by the date shown at the top of the page, standard US shipping should arrive in time. After that date we can't promise Valentine's delivery, and we'll say so in the banner.</p>
+      </details>
+      <details>
+        <summary>How do I add a name, photo or date?</summary>
+        <p>Checkout has a field for personalization. For photo items we'll email you within one business day to collect the photo.</p>
+      </details>
+      <details>
+        <summary>Can I return a gift?</summary>
+        <p>Unused, non-personalized items can be returned within 30 days of delivery. If anything arrives damaged, email us a photo and we'll replace it free. See the <a href="policies.html#returns">returns policy</a>.</p>
+      </details>
+      <details>
+        <summary>Is my payment safe?</summary>
+        <p>Payments are handled by Stripe. We never see or store your card number.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">Ardent</p>
+    <nav aria-label="Policies">
+      <a href="policies.html#shipping">Shipping</a>
+      <a href="policies.html#returns">Returns</a>
+      <a href="policies.html#privacy">Privacy</a>
+      <a href="policies.html#terms">Terms</a>
+      <a href="policies.html#contact">Contact</a>
+    </nav>
+    <p class="fine">© <span id="year"></span> Ardent, a brand of Allseason Market. Ships from partner warehouses to the US.</p>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="bag" id="bag" aria-label="Your bag" aria-hidden="true" tabindex="-1">
+    <div class="bag-head">
+      <h2>Your bag</h2>
+      <button class="icon-btn" id="bagClose" aria-label="Close bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="bag-items" id="bagItems"></ul>
+    <div class="bag-foot">
+      <p class="ship-meter" id="shipMeter"></p>
+      <div class="meter"><span id="meterFill"></span></div>
+      <label class="note-label" for="giftNote">Gift note (optional)</label>
+      <textarea id="giftNote" maxlength="450" rows="2" placeholder="We'll print it on a card inside the package"></textarea>
+      <p class="subtotal">Subtotal <strong id="subtotal">$0</strong></p>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Go to secure checkout</button>
+      <p class="bag-msg" id="bagMsg" role="status"></p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
