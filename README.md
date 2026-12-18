@@ -2,11 +2,24 @@
 
 A fast, animated storefront for Valentine's and couples gifts, sold by dropshipping and paid through Stripe Checkout.
 
-- `index.html`, `styles.css`, `app.js`: the storefront (particle-heart hero, filters, bag drawer, delivery-deadline banner)
-- `data/products.json`: the catalog. Edit names, prices (in cents), and add `"image": "assets/your-photo.jpg"` to replace the line art with real photos
-- `api/checkout.js`: serverless function that creates a Stripe Checkout session. Prices are read on the server, so nobody can change them in the browser
-- `success.html`, `policies.html`: order confirmation and store policies (draft, review before launch)
-- `SOURCING.md`: what to order from suppliers, target costs and margins
+![CI](../../actions/workflows/ci.yml/badge.svg)
+
+## Project structure
+
+```
+├── index.html            Storefront
+├── success.html          Order confirmation (served at /success)
+├── policies.html         Shipping, returns, privacy, terms (served at /policies)
+├── assets/
+│   ├── css/styles.css    Design tokens and styles
+│   └── js/app.js         Catalog, bag, checkout call, particle-heart hero
+├── data/products.json    Catalog: prices in cents; add "image" to use a real photo
+├── api/checkout.js       Serverless Stripe Checkout (server-side prices)
+├── tests/                Node test runner tests (npm test)
+├── docs/SOURCING.md      Supplier search terms, costs and margins
+├── vercel.json           Clean URLs, security headers, caching
+└── .github/workflows/    CI runs the tests on every push
+```
 
 ## Launch in 4 steps
 
@@ -26,5 +39,6 @@ To automate this later, connect your supplier app to a Shopify or WooCommerce ba
 
 ```
 npm install
+npm test
 npx vercel dev
 ```

@@ -73,7 +73,7 @@ module.exports = async (req, res) => {
       ],
       metadata: { gift_note: note },
       allow_promotion_codes: true,
-      success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/#shop`,
     });
     return res.status(200).json({ url: session.url });

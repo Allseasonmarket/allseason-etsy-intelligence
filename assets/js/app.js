@@ -301,7 +301,7 @@
   $('#year').textContent = new Date().getFullYear();
   renderDeadline();
   heartHero();
-  fetch('data/products.json')
+  fetch('/data/products.json')
     .then((r) => r.json())
     .then((data) => { products = data; renderGrid(); renderBag(); })
     .catch(() => { grid.innerHTML = '<li class="bag-empty">Gifts could not load. Refresh the page to try again.</li>'; });
